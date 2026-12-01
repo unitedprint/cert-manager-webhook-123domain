@@ -1,0 +1,15 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: "123domain"
+spec:
+  acme:
+    email: you@example.com
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: 123domain-account-key
+    solvers:
+      - dns01:
+          webhook:
+            groupName: 123domain.webhooks.internal
+            solverName: "123domain"
